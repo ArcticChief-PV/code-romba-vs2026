@@ -64,6 +64,7 @@
     <Compile Include="Helpers\CodeItemTypeComparerTests.cs" />
     <Compile Include="Helpers\FileHeaderHelperTests.cs" />
     <Compile Include="Helpers\SettingsMonitorTests.cs" />
+    <Compile Include="Helpers\TextDocumentHelperTests.cs" />
     <Compile Include="MemberTypeSettingTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
