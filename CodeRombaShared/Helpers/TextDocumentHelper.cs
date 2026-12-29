@@ -163,12 +163,26 @@ namespace WinterbiteStudios.CodeRomba.Helpers
                     IFinder finder = GetFinder(matchString, textBuffer);
                     if (finder.TryFind(GetSnapshotPositionForTextPoint(textBuffer.CurrentSnapshot, startPoint), out Span match))
                     {
-                        result = textBuffer.CurrentSnapshot.GetText(startPoint.AbsoluteCharOffset, match.Start - startPoint.AbsoluteCharOffset);
+                        result = GetTextToPosition(textBuffer.CurrentSnapshot, startPoint, match.Start);
                     }
                 }
             });
 
             return result;
+        }
+
+        /// <summary>
+        /// Gets the text between the specified start point and the specified snapshot position.
+        /// </summary>
+        /// <param name="textSnapshot">The text snapshot.</param>
+        /// <param name="startPoint">The start point.</param>
+        /// <param name="endPosition">The snapshot position where the text ends.</param>
+        /// <returns>The text.</returns>
+        internal static string GetTextToPosition(ITextSnapshot textSnapshot, TextPoint startPoint, int endPosition)
+        {
+            var startPosition = GetSnapshotPositionForTextPoint(textSnapshot, startPoint);
+
+            return textSnapshot.GetText(startPosition, endPosition - startPosition);
         }
 
         /// <summary>
